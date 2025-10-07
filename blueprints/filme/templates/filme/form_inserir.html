@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <title>Cadastrar Filme - Malyflix</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='formularios/css/estilo.css') }}">
+</head>
+<body>
+<div class="container">
+    <div class="form-box">
+        <h1>Cadastrar Novo Filme</h1>
+        <form action="{{ url_for('filme.cadastrar') }}" method="POST" enctype="multipart/form-data">
+            <input type="text" name="nome" placeholder="Nome do Filme" required>
+            <input type="text" name="genero" placeholder="Gênero" required>
+            <label style="color:#fff;">Imagem do Filme:</label>
+            <input type="file" name="imagem_url" accept="image/*" required>
+            <button type="submit">Cadastrar</button>
+        </form>
+        <p><a href="{{ url_for('filme.listar_filme') }}">Voltar para lista de filmes</a></p>
+    </div>
+</div>
+</body>
+</html>

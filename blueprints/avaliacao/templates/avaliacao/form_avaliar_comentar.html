@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <title>Avaliar e Comentar - Malyflix</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='formularios/css/estilo.css') }}">
+</head>
+<body>
+<div class="container">
+    <div class="form-box">
+        <h1>Avaliar e Comentar</h1>
+        <form action="{{ url_for('avaliacao.adicionar_avaliacao') }}" method="POST">
+            <input type="hidden" name="id_filme" value="{{ id_filme }}">
+
+            <label style="color:#fff;">Nota (0 a 10):</label><br><br>
+            <input type="number" name="nota" min="0" max="10" step="0.1" required><br><br>
+
+            <label style="color:#fff;">Comentário:</label><br><br>
+            <textarea name="comentario" placeholder="Digite seu comentário..." rows="4" required></textarea>
+
+            <button type="submit">Enviar Avaliação</button>
+        </form>
+        <p><a href="{{ url_for('filme.listar_filme') }}">Voltar para filmes</a></p>
+    </div>
+</div>
+</body>
+</html>

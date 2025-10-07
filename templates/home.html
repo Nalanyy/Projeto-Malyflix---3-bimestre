@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Malyflix</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='home/css/estilo.css') }}" />
+</head>
+<body>
+  <div class="background">
+    <div class="overlay">
+      <header class="top-bar">
+        <h1 class="logo">Malyflix</h1>
+        <a href="{{ url_for('usuario.login') }}" class="btn-login">Entrar</a>
+      </header>
+
+      <main class="center-box">
+        <h2>No Malyflix, você é o protagonista!</h2>
+        <p>Descubra, avalie e favorite seus filmes preferidos em um só lugar.</p>
+        <p>Uma experiência feita pra quem ama cinema de verdade.</p>
+        <p class="subtitle">No Malyflix, o show começa com você!<br>Entre ou cadastre-se agora.</p>
+        <div class="action-buttons">
+          <a href="{{ url_for('usuario.login') }}" class="btn-full">Fazer Login</a>
+          <a href="{{ url_for('usuario.form_cadastrar') }}" class="btn-outline">Criar Conta</a>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

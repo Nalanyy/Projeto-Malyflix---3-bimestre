@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <title>Login - Malyflix</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='formularios/css/estilo.css') }}">
+</head>
+<body>
+<div class="container">
+    <div class="form-box">
+        <h1>Entrar no Malyflix</h1>
+        <form action="{{ url_for('usuario.processar_login') }}" method="POST">
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="senha" placeholder="Senha" required>
+            <button type="submit">Entrar</button>
+        </form>
+        <p>Não tem uma conta? <a href="{{ url_for('usuario.form_cadastrar') }}">Criar conta</a></p>
+    </div>
+</div>
+</body>
+</html>

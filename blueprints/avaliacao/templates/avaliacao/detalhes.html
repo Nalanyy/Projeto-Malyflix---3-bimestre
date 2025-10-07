@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <title>Avaliações do Filme</title>
+    <style>
+        body {
+            background-color: #111;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            background-color: #222;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+        }
+        a {
+            color: #ff4081;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h2>Avaliações do Filme</h2>
+    <ul>
+        {% if avaliacoes %}
+            {% for avaliacao in avaliacoes %}
+                <li>
+                    <strong>{{ avaliacao.usuario_nome }}</strong>: 
+                    Nota: {{ avaliacao.nota or 'Sem nota' }} – 
+                    Comentário: {{ avaliacao.comentario or 'Sem comentário' }}
+                </li>
+            {% endfor %}
+        {% else %}
+            <li>Sem avaliações ainda.</li>
+        {% endif %}
+    </ul>
+
+    <a href="{{ url_for('filme.listar_filme') }}">← Voltar</a>
+</body>
+</html>
