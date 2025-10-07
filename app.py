@@ -2,7 +2,7 @@ from flask import Flask, render_template
 import os
 
 from banco_dados.db_sqlite import db, init_db
-from modelos.classes import *  # Agora usando o mesmo db corretamente
+from modelos.classes import *  
 
 from blueprints.usuario.usuario_bp import usuario_bp
 from blueprints.filme.filme_bp import filme_bp
@@ -29,7 +29,7 @@ NOME_IMAGEM_PADRAO = "padrao.png"
 def extensoes_permitidas(nome_arquivo):
     return '.' in nome_arquivo and nome_arquivo.rsplit('.', 1)[1].lower() in {'png', 'jpg', 'jpeg'}
 
-# Blueprints
+
 app.register_blueprint(usuario_bp, url_prefix='/usuario')
 app.register_blueprint(filme_bp, url_prefix='/filme')
 app.register_blueprint(favorito_bp, url_prefix='/favorito')

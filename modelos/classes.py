@@ -1,4 +1,4 @@
-from banco_dados.db_sqlite import db  # ✅ Usa a instância certa
+from banco_dados.db_sqlite import db  
 
 class Usuario(db.Model):
     __tablename__ = 'usuario'
